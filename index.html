@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prótesis o exocórtex — dos regímenes del mismo acoplamiento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#16212B;
+    --panel:#1E2D39;
+    --panel-2:#243646;
+    --ink:#ECE7DC;
+    --muted:#92A4B1;
+    --faint:#5E7282;
+    --line:rgba(146,164,177,0.16);
+    --ochre:#D69A5C;       /* prótesis: la función que se desvanece */
+    --ochre-soft:rgba(214,154,92,0.14);
+    --signal:#6FD6D2;      /* exocórtex: la capa nítida */
+    --signal-soft:rgba(111,214,210,0.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    line-height:1.6;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(18px,4vw,40px) 80px}
+
+  /* ---------- eyebrow / mono utility ---------- */
+  .mono{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--faint)}
+
+  /* ---------- HERO ---------- */
+  header{margin-bottom:clamp(40px,6vw,72px)}
+  .eyebrow{margin-bottom:22px}
+  h1{
+    font-family:"Fraunces",serif;
+    font-weight:500;
+    font-size:clamp(30px,5.4vw,52px);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    max-width:18ch;
+    margin-bottom:20px;
+  }
+  h1 em{font-style:italic;font-weight:400}
+  .lede{max-width:62ch;color:var(--muted);font-size:clamp(16px,2vw,19px)}
+  .lede b{color:var(--ink);font-weight:500}
+
+  /* ---------- FORK ---------- */
+  .fork{margin:clamp(36px,5vw,56px) 0 clamp(28px,4vw,44px)}
+  .fork-svg{width:100%;height:auto;display:block;overflow:visible}
+  .fork-origin-label{
+    text-align:center;font-family:"IBM Plex Mono",monospace;
+    font-size:12.5px;color:var(--muted);letter-spacing:0.04em;
+    margin-bottom:6px;
+  }
+  .fork-origin-label b{color:var(--ink);font-weight:500}
+  .fork-q{
+    text-align:center;font-family:"Fraunces",serif;font-style:italic;
+    font-size:clamp(17px,2.4vw,22px);color:var(--ink);margin-top:14px;
+  }
+
+  /* draw-in animation for the fork lines */
+  .fork-line{
+    stroke-dasharray:1;stroke-dashoffset:1;
+    animation:draw 1.5s ease forwards;
+  }
+  .fork-line.delay{animation-delay:.35s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+
+  /* ---------- COLUMNS ---------- */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:clamp(22px,3vw,32px);
+    position:relative;
+    overflow:hidden;
+  }
+  .card.protesis{border-top:2px solid var(--ochre)}
+  .card.exo{border-top:2px solid var(--signal)}
+
+  .tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;
+    letter-spacing:0.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;margin-bottom:16px}
+  .protesis .tag{color:var(--ochre);background:var(--ochre-soft)}
+  .exo .tag{color:var(--signal);background:var(--signal-soft)}
+
+  .card h2{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(21px,2.8vw,27px);
+    line-height:1.12;letter-spacing:-0.01em;margin-bottom:6px}
+  .subtitle{color:var(--muted);font-size:14.5px;margin-bottom:24px;min-height:2.6em}
+
+  /* the coupling diagram inside each card — the real signature */
+  .coupling{position:relative;height:92px;margin:4px 0 26px;display:flex;align-items:center;justify-content:center;gap:0}
+  .node{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:0.06em;text-align:center;line-height:1.15}
+  .node.human{background:#2C3F4E;color:var(--ink);border:1px solid rgba(236,231,220,0.25)}
+  .node.machine{font-family:"IBM Plex Mono",monospace}
+
+  /* PRÓTESIS: machine dissolved into human — boundary blurred, machine bleeds in */
+  .protesis .coupling .machine{
+    background:radial-gradient(circle, rgba(214,154,92,0.55), rgba(214,154,92,0.05));
+    color:#1A1006;filter:blur(0.4px);
+    margin-left:-26px; /* overlap: the layer sinks into the human */
+    border:none;
+  }
+  .protesis .coupling::after{
+    content:"límite borroso";position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);
+    font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:0.08em;color:var(--ochre);opacity:.8
+  }
+
+  /* EXOCÓRTEX: two crisp separated layers, a controlled link between them */
+  .exo .coupling .machine{
+    background:transparent;color:var(--signal);
+    border:1.5px solid var(--signal);
+    margin-left:54px;
+  }
+  .exo .coupling .link{
+    position:absolute;left:50%;top:50%;width:54px;height:1.5px;background:var(--signal);
+    transform:translateY(-50%);opacity:.7
+  }
+  .exo .coupling::after{
+    content:"capa visible · supervisada";position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);
+    font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:0.08em;color:var(--signal);opacity:.85
+  }
+
+  /* the "juicio" chip */
+  .juicio{position:absolute;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:0.04em;
+    padding:3px 8px;border-radius:6px;top:-4px}
+  .protesis .juicio{background:var(--ochre);color:#1A1006;right:18%}      /* crossed to the machine */
+  .exo .juicio{background:#2C3F4E;color:var(--ink);border:1px solid var(--signal);left:14%} /* stays with human */
+
+  .row{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+  .row:first-of-type{border-top:none}
+  .row .k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:0.08em;
+    text-transform:uppercase;color:var(--faint);flex:0 0 96px;padding-top:3px}
+  .row .v{font-size:15px;color:var(--ink)}
+  .row .v b{font-weight:600}
+  .protesis .row .v b{color:var(--ochre)}
+  .exo .row .v b{color:var(--signal)}
+
+  /* ---------- TEST ---------- */
+  .test{
+    margin-top:clamp(34px,5vw,52px);
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:clamp(26px,4vw,40px);
+  }
+  .test .mono{margin-bottom:16px}
+  .test-q{font-family:"Fraunces",serif;font-weight:500;font-style:italic;
+    font-size:clamp(22px,3.6vw,32px);line-height:1.18;letter-spacing:-0.01em;margin-bottom:26px}
+  .branches{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .branch{padding:18px 20px;border-radius:11px;display:flex;flex-direction:column;gap:6px}
+  .branch.yes{background:var(--signal-soft);border:1px solid rgba(111,214,210,0.35)}
+  .branch.no{background:var(--ochre-soft);border:1px solid rgba(214,154,92,0.35)}
+  .branch .ans{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:0.1em}
+  .branch.yes .ans{color:var(--signal)}
+  .branch.no .ans{color:var(--ochre)}
+  .branch .result{font-family:"Fraunces",serif;font-size:19px;font-weight:500}
+  .branch .note{font-size:13.5px;color:var(--muted)}
+
+  /* ---------- FOOTER ---------- */
+  footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:0.06em;color:var(--faint)}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:760px){
+    .cols{grid-template-columns:1fr}
+    .branches{grid-template-columns:1fr}
+    .subtitle{min-height:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .fork-line{animation:none;stroke-dashoffset:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="mono eyebrow">SDA · Sistemas de Desempeño Aumentado · arquitectura del acoplamiento</div>
+    <h1>La misma herramienta, dos regímenes: <em>prótesis</em> o <em>exocórtex</em></h1>
+    <p class="lede">Un analista escribe el informe mensual para la gerencia. Usa IA de forma intensiva y ahorra horas en los dos casos. <b>La herramienta no es lo que cambia.</b> Lo que cambia es qué función queda del lado de la máquina —y eso decide si la IA te potencia o te vacía el puesto.</p>
+  </header>
+
+  <!-- FORK -->
+  <section class="fork" aria-label="La bifurcación">
+    <div class="fork-origin-label"><b>Mismo punto de partida:</b> analista&nbsp;+&nbsp;IA&nbsp;+&nbsp;horas ahorradas</div>
+    <svg class="fork-svg" viewBox="0 0 800 120" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagrama de bifurcación de un punto de origen hacia dos caminos">
+      <circle cx="400" cy="14" r="5" fill="#ECE7DC"/>
+      <path class="fork-line delay" d="M400 18 C 400 60, 180 60, 180 110" fill="none" stroke="#D69A5C" stroke-width="2" pathLength="1"/>
+      <path class="fork-line" d="M400 18 C 400 60, 620 60, 620 110" fill="none" stroke="#6FD6D2" stroke-width="2" pathLength="1"/>
+      <text x="180" y="110" text-anchor="middle" fill="#D69A5C" font-family="'IBM Plex Mono',monospace" font-size="13" letter-spacing="0.06em">delegás el juicio</text>
+      <text x="620" y="110" text-anchor="middle" fill="#6FD6D2" font-family="'IBM Plex Mono',monospace" font-size="13" letter-spacing="0.06em">delegás la búsqueda</text>
+    </svg>
+    <p class="fork-q">Una sola decisión separa los dos caminos.</p>
+  </section>
+
+  <!-- COLUMNS -->
+  <section class="cols">
+
+    <article class="card protesis">
+      <span class="tag">Régimen prótesis · transparente</span>
+      <h2>La máquina se hunde en vos</h2>
+      <p class="subtitle">«Pegá los datos, haceme el informe.» El texto llega pulido; él cambia una fecha y lo manda.</p>
+
+      <div class="coupling" aria-label="Humano y máquina con el límite borroso; el juicio cruzó a la máquina">
+        <span class="juicio">el juicio →</span>
+        <span class="node human">VOS</span>
+        <span class="node machine">IA</span>
+      </div>
+
+      <div class="row"><span class="k">Delega</span><span class="v">El <b>juicio</b>: qué indicador importa y qué historia cuentan los números.</span></div>
+      <div class="row"><span class="k">A 6 meses</span><span class="v">No sabe por qué eligió un indicador —nunca lo eligió. Fue el cartero, no el autor.</span></div>
+      <div class="row"><span class="k">En la reunión</span><span class="v">«¿A qué atribuís la caída del trimestre?» → queda mudo. El análisis nunca pasó por su cabeza.</span></div>
+      <div class="row"><span class="k">El daño</span><span class="v">En un junior no hay atrofia: hay <b>agénesis</b>. La competencia que lo definía nunca llega a formarse.</span></div>
+    </article>
+
+    <article class="card exo">
+      <span class="tag">Régimen exocórtex · visible</span>
+      <h2>La máquina queda como capa aparte</h2>
+      <p class="subtitle">«Tirame cinco lecturas de la caída.» «Criticá mi borrador.» «Resumime el benchmark del sector.»</p>
+
+      <div class="coupling" aria-label="Humano y máquina como capas separadas con un vínculo controlado; el juicio se queda con el humano">
+        <span class="juicio">el juicio</span>
+        <span class="node human">VOS</span>
+        <span class="link"></span>
+        <span class="node machine">IA</span>
+      </div>
+
+      <div class="row"><span class="k">Delega</span><span class="v">La <b>búsqueda</b>, el contraste y la fricción del primer borrador. El juicio se queda con él.</span></div>
+      <div class="row"><span class="k">A 6 meses</span><span class="v">Más hipótesis, más contexto, más objeciones de las que junta un cerebro solo. Sigue eligiendo él.</span></div>
+      <div class="row"><span class="k">En la reunión</span><span class="v">Defiende cada decisión: sabe en cada punto qué delegó y por qué. Las decisiones las tomó él.</span></div>
+      <div class="row"><span class="k">El efecto</span><span class="v">El exocórtex <b>amplía el alcance</b> sin relevarlo del acto de pensar. Aumento, no automatización.</span></div>
+    </article>
+
+  </section>
+
+  <!-- TEST -->
+  <section class="test">
+    <div class="mono">Regla de oro · antes de mandar el informe</div>
+    <p class="test-q">¿Podría sostener esto en una reunión sin la máquina delante?</p>
+    <div class="branches">
+      <div class="branch yes">
+        <span class="ans">SÍ →</span>
+        <span class="result">Operó como exocórtex</span>
+        <span class="note">La IA hizo lo reversible y verificable. El juicio quedó del lado humano.</span>
+      </div>
+      <div class="branch no">
+        <span class="ans">NO →</span>
+        <span class="result">Operó como prótesis</span>
+        <span class="note">Delegó lo intransferible. Se está vaciando el puesto a sí mismo.</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Criterio operativo: la IA hace lo reversible y verificable · se abstiene de lo que el humano ya no podría rehacer ni defender</span>
+    <span>CeReCoN · A. Álvarez Abril</span>
+  </footer>
+
+</div>
+</body>
+</html>
